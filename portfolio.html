@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: white;
+    overflow-x: hidden;
+}
+
+section {
+    min-height: 100vh;
+    padding: 80px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+h1, h2 {
+    margin-bottom: 20px;
+}
+
+p {
+    opacity: 0.85;
+    line-height: 1.6;
+}
+
+/* HERO PARALLAX  */
+.hero {
+    position: relative;
+    height: 100vh;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    overflow: hidden;
+    text-align: center;
+}
+
+.hero-content {
+    position: relative;
+    top: 40%;
+    transform: translateY(-50%);
+    z-index: 2;
+}
+
+.parallax-bg {
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #38bdf8 10%, transparent 40%);
+    top: -50%;
+    left: -50%;
+    z-index: 1;
+}
+
+/* SIDEBAR */
+.sidebar {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #1e293b;
+    padding-top: 60px;
+    transition: 0.4s;
+    z-index: 999;
+}
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 15px 30px;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #334155;
+}
+
+/* Hamburger */
+.hamburger {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+/* PROJECTS  */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.project-card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.project-card:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+ /* VIDEO SECTION */
+video {
+    width: 100%;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+/* REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 0.8s ease;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+ /* SKILLS*/
+.skills span {
+    background: #38bdf8;
+    padding: 10px 15px;
+    margin: 5px;
+    display: inline-block;
+    border-radius: 20px;
+    color: black;
+    font-weight: bold;
+}
+
+/* CONTACT */
+.contact input, .contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+.contact button {
+    padding: 10px 20px;
+    background: #38bdf8;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar" id="sidebar">
+    <a href="#hero">Hero</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+    <a href="#video">Featured Video</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+</div>
+
+<div class="hamburger" id="hamburger">☰</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="parallax-bg" id="parallax"></div>
+    <div class="hero-content">
+        <h1>Hi, I'm Midterm</h1>
+        <p>Event Driven Web Developer</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="reveal">
+    <h2>About Me</h2>
+    <p>I am passionate about building interactive and modern websites using event-driven programming concepts.</p>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="reveal">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+        <div class="project-card">Project 1</div>
+        <div class="project-card">Project 2</div>
+        <div class="project-card">Project 3</div>
+    </div>
+</section>
+
+<!-- VIDEO -->
+<section id="video" class="reveal">
+    <h2>Featured Video</h2>
+    <video id="featuredVideo" controls muted playsinline preload="metadata" poster="poster.jpg">
+        <source src="video/Download.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video> 
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal skills">
+    <h2>Skills</h2>
+    <span>HTML</span>
+    <span>CSS</span>
+    <span>JavaScript</span>
+    <span>React</span>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="reveal contact">
+    <h2>Contact Me</h2>
+    <input type="text" placeholder="Your Name">
+    <input type="email" placeholder="Your Email">
+    <textarea rows="5" placeholder="Your Message"></textarea>
+    <button>Send Message</button>
+</section>
+
+<script>
+/* 1. SCROLL EVENT - PARALLAX*/
+window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+    document.getElementById("parallax").style.transform =
+        `translateY(${scrollY * 0.5}px)`;
+});
+
+/* 2. CLICK EVENTS - SIDEBAR*/
+const sidebar = document.getElementById("sidebar");
+const hamburger = document.getElementById("hamburger");
+
+hamburger.addEventListener("click", () => {
+    sidebar.classList.toggle("active");
+});
+
+// Close sidebar when clicking outside
+document.addEventListener("click", (e) => {
+    if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+        sidebar.classList.remove("active");
+    }
+});
+
+/* 3. KEYBOARD EVENT*/
+document.addEventListener("keydown", (e) => {
+
+    // Close sidebar on ESC
+    if (e.key === "Escape") {
+        sidebar.classList.remove("active");
+    }
+
+    // Arrow key navigation
+    const sections = document.querySelectorAll("section");
+    let current = [...sections].findIndex(sec =>
+        window.scrollY >= sec.offsetTop - 50 &&
+        window.scrollY < sec.offsetTop + sec.offsetHeight
+    );
+
+    if (e.key === "ArrowDown" && current < sections.length - 1) {
+        sections[current + 1].scrollIntoView({ behavior: "smooth" });
+    }
+
+    if (e.key === "ArrowUp" && current > 0) {
+        sections[current - 1].scrollIntoView({ behavior: "smooth" });
+    }
+});
+
+/* 4. INTERSECTION OBSERVER- Reveal animations- Video play/pause*/
+const reveals = document.querySelectorAll(".reveal");
+
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("active");
+        }
+    });
+}, { threshold: 0.3 });
+
+reveals.forEach(section => observer.observe(section));
+
+/* Video Observer */
+const video = document.getElementById("featuredVideo");
+
+const videoObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            video.play();
+        } else {
+            video.pause();
+        }
+    });
+}, { threshold: 0.6 });
+
+videoObserver.observe(video);
+
+/* 5. MOUSE EVENTS - PROJECT HOVER*/
+document.querySelectorAll(".project-card").forEach(card => {
+    card.addEventListener("mouseenter", () => {
+        card.style.boxShadow = "0 0 20px #38bdf8";
+    });
+
+    card.addEventListener("mouseleave", () => {
+        card.style.boxShadow = "none";
+    });
+});
+</script>
+
+</body>
+</html>
